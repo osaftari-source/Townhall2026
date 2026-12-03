@@ -1,0 +1,17 @@
+{
+  "name": "Town Hall PIM 2026 — Layout 3D",
+  "short_name": "Town Hall 3D",
+  "description": "Visualisasi 3D layout Town Hall & End Year Closing 2026 PT Pupuk Iskandar Muda (Opsi B).",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dfe7ec",
+  "theme_color": "#047857",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
