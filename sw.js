@@ -1,6 +1,6 @@
 // Service worker — Town Hall PIM 2026 3D
 // Naikkan VERSION setiap kali file aplikasi diubah agar pengguna mendapat versi terbaru.
-const VERSION = 'townhall3d-v1';
+const VERSION = 'townhall3d-opsi-d-v1';
 const SHELL = [
   './',
   './icons/apple-touch-icon.png',
@@ -33,14 +33,14 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && !k.startsWith('fonts-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k.startsWith('townhall3d-opsi-d-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(caches.open('fonts-v1').then(async c => {
+    e.respondWith(caches.open('fonts-opsi-d-v1').then(async c => {
       const hit = await c.match(req);
       const net = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => hit);
       return hit || net;
